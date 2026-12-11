@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}<h2>Your cart</h2>{% if lines %}<table><tr><th>Item</th><th>Preferences</th><th>Price</th><th></th></tr>
+{% for l in lines %}<tr><td>{{ l.p.name }} · {{ l.weight }} g</td><td>{{ l.cutobj|default:"Whole" }}, {{ l.size }}{% if l.pieces %}, {{ l.pieces }} pcs{% endif %}, {% if l.cleaned %}cleaned{% else %}uncleaned{% endif %}{% if l.note %} — {{ l.note }}{% endif %}</td><td>₹{{ l.price }}</td>
+<td><form method="post" action="{% url 'cart_remove' l.i %}">{% csrf_token %}<button>Remove</button></form></td></tr>{% endfor %}</table>
+<h3>Subtotal ₹{{ subtotal }}</h3><a class="btn" href="{% url 'checkout' %}">Checkout</a>{% else %}<p>Cart is empty.</p>{% endif %}{% endblock %}

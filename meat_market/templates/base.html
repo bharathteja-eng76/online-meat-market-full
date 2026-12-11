@@ -1,0 +1,10 @@
+{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meat Market</title><link rel="stylesheet" href="{% static 'css/style.css' %}"></head><body>
+<nav><a class="logo" href="/">🥩 Meat Market</a>
+<form action="/" method="get"><input name="q" placeholder="Search chicken, prawns…" value="{{ q|default:'' }}" aria-label="Search" style="flex:1"><button>Search</button></form>
+<select aria-label="Delivery location"><option>Hyderabad</option><option>Bengaluru</option><option>Chennai</option></select>
+<a href="{% url 'cart' %}">🛒 Cart ({{ cart_n }})</a>
+{% if user.is_authenticated %}<a href="{% url 'dashboard' %}">Dashboard</a><form action="{% url 'logout' %}" method="post" style="flex:none">{% csrf_token %}<button>Logout</button></form>
+{% else %}<a href="{% url 'login' %}">Login</a><a href="{% url 'register' %}">Register</a>{% endif %}</nav>
+<main>{% for m in messages %}<div class="msg {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}{% block content %}{% endblock %}</main>
+<footer>Meat Market · support@meatmarket.example · Privacy · Refund Policy · Terms</footer></body></html>

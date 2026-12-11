@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}<h2>Order #{{ o.pk }} — {{ o.get_status_display }}</h2>
+<p>{% for s in steps %}<span class="pill" {% if s == o.status %}style="background:#d32f2f;color:#fff"{% endif %}>{{ s|capfirst }}</span> {% endfor %}</p>
+<p>{{ o.address }} · {{ o.slot }} · {{ o.get_payment_method_display }} · {% if o.paid %}Paid{% else %}Payment pending{% endif %}</p>
+<table>{% for i in o.items.all %}<tr><td>{{ i.product.name }} {{ i.weight_g }} g ({{ i.cut|default:"Whole" }})</td><td>₹{{ i.price }}</td></tr>{% endfor %}</table>
+<h3>Total ₹{{ o.total }}</h3>{% endblock %}

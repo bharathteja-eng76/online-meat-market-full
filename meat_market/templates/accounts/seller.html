@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}<h2>Seller dashboard</h2><p>Earnings (accepted+ orders): <b>₹{{ earnings }}</b></p>
+<h3>Incoming orders</h3><table>{% for o in orders %}<tr><td>#{{ o.pk }}</td><td>{{ o.get_status_display }}</td><td>₹{{ o.total }}</td><td>
+<form method="post" action="{% url 'seller_order_update' o.pk %}">{% csrf_token %}
+{% if o.status == 'placed' %}<select name="butcher">{% for b in butchers %}<option value="{{ b.pk }}">{{ b.username }}</option>{% endfor %}</select><button name="action" value="accept">Accept</button><button name="action" value="reject">Reject</button>
+{% elif o.status == 'ready' %}<button name="action" value="dispatch">Dispatch</button>{% elif o.status == 'dispatched' %}<button name="action" value="deliver">Mark delivered</button>{% endif %}</form></td></tr>{% empty %}<tr><td>None</td></tr>{% endfor %}</table>
+<h3>Products &amp; stock</h3><table>{% for p in products %}<tr><td>{{ p.name }}</td><td>₹{{ p.price_per_kg }}/kg</td><td>{{ p.stock_kg }} kg</td></tr>{% endfor %}</table>
+<h3>Add product</h3><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Add</button></form>
+<script>/* species depend on category */
+const c=document.getElementById('id_category'),s=document.getElementById('id_species');
+c.addEventListener('change',async()=>{const d=await (await fetch(`{% url 'species_api' %}?category=${c.value}`)).json();s.innerHTML=d.map(x=>`<option value=${x.id}>${x.name}</option>`).join('')});
+</script>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}<h2>Butcher dashboard</h2><h3>Assigned orders</h3>
+{% for o in active %}<div class="card"><b>Order #{{ o.pk }}</b> — {{ o.get_status_display }}<ul>{% for i in o.items.all %}<li>{{ i.product.species }} · {{ i.weight_g }} g · {{ i.cut|default:"Whole" }} · {{ i.piece_size }}{% if i.pieces %} · {{ i.pieces }} pcs{% endif %} · {% if i.cleaned %}cleaned{% else %}uncleaned{% endif %}{% if i.instructions %} · <i>{{ i.instructions }}</i>{% endif %}</li>{% endfor %}</ul>
+<form method="post" action="{% url 'butcher_update' o.pk %}">{% csrf_token %}{% if o.status == 'accepted' %}<button name="action" value="start">Accept &amp; start cutting</button>{% else %}<button name="action" value="ready">Mark ready for packing</button>{% endif %}</form></div>{% empty %}<p>Nothing assigned.</p>{% endfor %}
+<h3>Completed</h3><ul>{% for o in done %}<li>#{{ o.pk }} — {{ o.get_status_display }}</li>{% endfor %}</ul>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<div class="banner"><h1>Fresh meat, delivered in 90 minutes</h1><p>Use code <b>MEAT10</b> for 10% off.</p></div>
+<p>{% for c in categories %}<a class="pill" href="/?category={{ c.slug }}">{{ c.name }}</a> {% endfor %}<a class="pill" href="/">All</a></p>
+{% if deals and not q and not cat %}<h2>Best deals</h2><div class="grid">{% for p in deals %}{% include 'catalog/card.html' %}{% endfor %}</div>{% endif %}
+<h2>{% if q %}Results for "{{ q }}"{% else %}Products{% endif %}</h2>
+<div class="grid">{% for p in products %}{% include 'catalog/card.html' %}{% empty %}<p>No products found.</p>{% endfor %}</div>
+{% if reviews %}<h2>Customer reviews</h2>{% for r in reviews %}<p>{{ r.rating }}★ "{{ r.comment }}" — {{ r.user.username }} on {{ r.product.name }}</p>{% endfor %}{% endif %}
+{% endblock %}
